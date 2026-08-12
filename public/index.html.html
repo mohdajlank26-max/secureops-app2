@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecureOps | Detect • Defend • Respond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: #08080a;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(20, 80, 160, 0.25) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(120, 20, 180, 0.2) 0px, transparent 50%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Glassmorphism Utility */
+    .glass {
+      background: rgba(18, 18, 26, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 4rem 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .brand-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .motto {
+      display: inline-block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      margin-bottom: 1.5rem;
+    }
+
+    .description {
+      font-size: 1.15rem;
+      color: #a1a1aa;
+      max-width: 750px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* Section Header */
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* Crew Grid */
+    .crew-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .crew-card {
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .crew-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(28, 28, 40, 0.7);
+    }
+
+    .avatar-placeholder {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .crew-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .crew-role {
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      max-width: 550px;
+      width: 100%;
+      padding: 2.5rem;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: transparent;
+      border: none;
+      color: #a1a1aa;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #ffffff;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-role {
+      color: #38bdf8;
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-body {
+      color: #cbd5e1;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .modal-body p {
+      margin-bottom: 1rem;
+    }
+
+    .modal-body ul {
+      margin-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-body li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <section class="hero glass">
+      <h1 class="brand-title">SecureOps</h1>
+      <div class="motto">Detect • Defend • Respond</div>
+      <p class="description">
+        SecureOps is a next-generation Cybersecurity EdTech platform. We build enterprise-grade AI protection software engineered to defend EdTech platforms, social media networks, and emerging tech startups against automated cyber threats, data breaches, and infrastructure vulnerabilities.
+      </p>
+    </section>
+
+    <!-- Leadership & Team -->
+    <h2 class="section-title">Leadership & Core Crew</h2>
+    <div class="crew-grid">
+      
+      <!-- Member 1 -->
+      <div class="crew-card glass" onclick="openModal('ajlan')">
+        <div class="avatar-placeholder">M</div>
+        <div class="crew-name">Muhammed Ajlan K.</div>
+        <div class="crew-role">Director</div>
+      </div>
+
+      <!-- Member 2 -->
+      <div class="crew-card glass" onclick="openModal('prabul')">
+        <div class="avatar-placeholder">P</div>
+        <div class="crew-name">Prabul</div>
+        <div class="crew-role">Chief Executive Officer</div>
+      </div>
+
+      <!-- Member 3 -->
+      <div class="crew-card glass" onclick="openModal('amal')">
+        <div class="avatar-placeholder">A</div>
+        <div class="crew-name">Amal Roshan</div>
+        <div class="crew-role">Software Developer</div>
+      </div>
+
+      <!-- Member 4 -->
+      <div class="crew-card glass" onclick="openModal('adwaith')">
+        <div class="avatar-placeholder">A</div>
+        <div class="crew-name">Adwaith</div>
+        <div class="crew-role">UI/UX & Brand Designer</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal Popup -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOnOuterClick(event)">
+    <div class="modal-card glass">
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+      <h3 class="modal-title" id="modalName"></h3>
+      <div class="modal-role" id="modalRole"></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const teamData = {
+      ajlan: {
+        name: "Muhammed Ajlan K.",
+        role: "Director",
+        description: `
+          <p><strong>Strategic Governance & Direction:</strong> As Director, Muhammed Ajlan K. oversees the overarching strategic direction, legal compliance, and operational growth of SecureOps.</p>
+          <p>Key Responsibilities:</p>
+          <ul>
+            <li>Aligning product roadmap with enterprise security requirements in the EdTech industry.</li>
+            <li>Managing strategic partnerships and corporate governance.</li>
+            <li>Ensuring long-term sustainability and business risk mitigation.</li>
+          </ul>
+        `
+      },
+      prabul: {
+        name: "Prabul",
+        role: "Chief Executive Officer (CEO)",
+        description: `
+          <p><strong>Executive Leadership & Vision:</strong> Prabul drives the commercial execution, investor relations, and core mission of SecureOps across target markets.</p>
+          <p>Key Responsibilities:</p>
+          <ul>
+            <li>Leading company operations, fundraising, and strategic market expansion.</li>
+            <li>Positioning SecureOps as the premier AI cybersecurity provider for startups and platforms.</li>
+            <li>Defining key business metrics, cross-functional goals, and product execution.</li>
+          </ul>
+        `
+      },
+      amal: {
+        name: "Amal Roshan",
+        role: "Software Developer",
+        description: `
+          <p><strong>Engineering & System Architecture:</strong> Amal Roshan leads the core software development, AI model integration, and backend infrastructure at SecureOps.</p>
+          <p>Key Responsibilities:</p>
+          <ul>
+            <li>Architecting and deploying AI security detection pipelines.</li>
+            <li>Developing secure API bridges between client platforms and SecureOps core engines.</li>
+            <li>Maintaining server reliability, containerization, and cloud deployment pipelines.</li>
+          </ul>
+        `
+      },
+      adwaith: {
+        name: "Adwaith",
+        role: "UI/UX & Brand Designer",
+        description: `
+          <p><strong>Product Design & User Experience:</strong> Adwaith crafts the visual identity, UI/UX architecture, and dashboard designs for SecureOps applications.</p>
+          <p>Key Responsibilities:</p>
+          <ul>
+            <li>Designing intuitive glassmorphism interfaces for real-time security dashboards.</li>
+            <li>Ensuring seamless user journeys across web and mobile platforms.</li>
+            <li>Establishing brand identity standards, dark-mode aesthetics, and design systems.</li>
+          </ul>
+        `
+      }
+    };
+
+    function openModal(key) {
+      const data = teamData[key];
+      if (!data) return;
+
+      document.getElementById('modalName').innerText = data.name;
+      document.getElementById('modalRole').innerText = data.role;
+      document.getElementById('modalBody').innerHTML = data.description;
+
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+
+    function closeModalOnOuterClick(e) {
+      if (e.target.id === 'modalOverlay') {
+        closeModal();
+      }
+    }
+  </script>
+</body>
+</html>
